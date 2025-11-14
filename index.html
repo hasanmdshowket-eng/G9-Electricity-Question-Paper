@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G9 Science Exam - Electricity</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Apply Times New Roman font to the entire page */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+        }
+        /* Custom styles for active tab */
+        .tab-btn.active {
+            background-color: #ffffff;
+            color: #2563eb; /* blue-600 */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        /* Custom styles for radio buttons and textareas */
+        input[type="radio"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #9ca3af; /* gray-400 */
+            transition: 0.2s all;
+            margin-right: 8px;
+            position: relative;
+            top: 4px;
+        }
+        input[type="radio"]:checked {
+            border-color: #2563eb; /* blue-600 */
+            background-color: #2563eb; /* blue-600 */
+        }
+        input[type="radio"]:checked::before {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        label:hover input[type="radio"] {
+            border-color: #3b82f6; /* blue-500 */
+        }
+        textarea {
+            transition: 0.2s all;
+        }
+        textarea:focus {
+            border-color: #2563eb; /* blue-600 */
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+            outline: none;
+        }
+
+        input[type="text"] {
+            transition: 0.2s all;
+        }
+        input[type="text"]:focus {
+            border-color: #2563eb; /* blue-600 */
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden">
+        
+        <!-- Header Section -->
+        <header class="bg-gradient-to-r from-blue-600 to-teal-500 text-white p-6 md:p-8">
+            <h1 class="text-3xl md:text-4xl font-bold">G9 Bilingual Science Exam</h1>
+            <!-- This line has been updated from Unit 4 to Unit 5 -->
+            <p class="text-xl md:text-2xl mt-1">Unit 5: Introduction to Electricity</p>
+        </header>
+
+        <!-- Student Info Section -->
+        <section class="p-6 md:p-8 border-b border-gray-200 bg-white">
+            <h2 class="text-2xl font-bold mb-4">Student Information</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="studentName" class="block text-lg font-medium text-gray-700 mb-1">Student Name:</label>
+                    <input type="text" id="studentName" name="studentName" class="w-full p-3 text-lg border border-gray-300 rounded-md" placeholder="Enter your full name">
+                </div>
+                <div>
+                    <label for="studentNumber" class="block text-lg font-medium text-gray-700 mb-1">Student Number:</label>
+                    <input type="text" id="studentNumber" name="studentNumber" class="w-full p-3 text-lg border border-gray-300 rounded-md" placeholder="Enter your student ID/number">
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab Navigation -->
+        <nav class="bg-gray-200 p-2 flex flex-col sm:flex-row justify-center space-y-2 sm:space-y-0 sm:space-x-4">
+            <button id="btn-set1" class="tab-btn active w-full sm:w-auto text-lg font-semibold py-3 px-6 rounded-lg text-gray-700 transition duration-300 ease-in-out">
+                Set 1: MCQs (25 Questions)
+            </button>
+            <button id="btn-set2" class="tab-btn w-full sm:w-auto text-lg font-semibold py-3 px-6 rounded-lg text-gray-700 transition duration-300 ease-in-out">
+                Set 2: Open-Ended (15 Questions)
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="p-6 md:p-8">
+
+            <!-- SET 1: MCQs -->
+            <section id="set1" class="question-set">
+                <h2 class="text-2xl font-bold mb-6 border-b-2 border-blue-200 pb-2">Set 1: Multiple Choice Questions</h2>
+                <form id="mcqForm">
+                    
+                    <!-- Q1 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q1. Which subatomic particle has a positive electric charge and stays in the nucleus?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q1" value="A"><span>A. Electron</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q1" value="B"><span>B. Proton</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q1" value="C"><span>C. Neutron</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q1" value="D"><span>D. Photon</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Think of the three main particles in atoms: which one is positive and located in the nucleus?</p>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q2. Which statement correctly describes how electric charges interact?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q2" value="A"><span>A. Like charges attract; unlike charges repel.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q2" value="B"><span>B. Like charges repel; unlike charges attract.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q2" value="C"><span>C. Positive charges repel negative and neutral charges.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q2" value="D"><span>D. Negative charges are not affected by positive charges.</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Remember the “golden rule” we repeated when talking about charged objects (balloon, hair, comb).</p>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q3. Why are most everyday objects electrically neutral?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q3" value="A"><span>A. They have only electrons.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q3" value="B"><span>B. They have only protons.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q3" value="C"><span>C. They have equal numbers of protons and electrons.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q3" value="D"><span>D. They do not contain any charged particles.</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Neutral means the positive and negative charges “balance out”. Which option describes that balance?</p>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q4. A student rubs a balloon on her hair. After rubbing, the balloon sticks to her hair. Which description best matches what happened?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q4" value="A"><span>A. The balloon lost electrons and became positive; the hair gained electrons and became negative.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q4" value="B"><span>B. The balloon gained electrons and became negative; the hair lost electrons and became positive.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q4" value="C"><span>C. The balloon and hair both gained electrons and became negative.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q4" value="D"><span>D. The balloon and hair both lost electrons and became positive.</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: In friction charging (like balloon and hair), usually electrons move. Which side becomes negative: the one that gains or loses electrons?</p>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q5. What does 1 coulomb (1 C) of charge represent?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q5" value="A"><span>A. The charge of a single electron.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q5" value="B"><span>B. The charge that flows when a current of 1 A flows for 1 s.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q5" value="C"><span>C. The charge stored in a typical AA battery.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q5" value="D"><span>D. The charge of the nucleus of a hydrogen atom.</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Link the unit of charge (coulomb) to the unit of current (ampere) and time (seconds).</p>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q6. Which option best describes electric current?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q6" value="A"><span>A. The total number of electrons inside a wire.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q6" value="B"><span>B. The force that pushes charges through a circuit.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q6" value="C"><span>C. The flow of electric charge per unit time past a point.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q6" value="D"><span>D. The energy used by a light bulb every second.</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Current is about how fast charge flows, not how much charge is stored. Think: “coulombs per second”.</p>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q7. In a metal wire connected to a battery, which statement about conventional current is correct?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q7" value="A"><span>A. It flows in the same direction as electron motion.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q7" value="B"><span>B. It flows from the negative terminal to the positive terminal.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q7" value="C"><span>C. It flows from the positive terminal to the negative terminal.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q7" value="D"><span>D. It does not have any direction.</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Conventional current is defined as the direction a positive charge would move in the circuit.</p>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q8. Which pair correctly matches material type → example?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q8" value="A"><span>A. Conductor → glass</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q8" value="B"><span>B. Conductor → copper</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q8" value="C"><span>C. Insulator → copper</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q8" value="D"><span>D. Insulator → aluminum</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Metals like copper and aluminum were our main examples of good conductors in the lesson.</p>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q9. Which of the following is NOT required to produce a steady electric current in a simple circuit?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q9" value="A"><span>A. A voltage source (battery or power supply)</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q9" value="B"><span>B. A closed conducting path (wires)</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q9" value="C"><span>C. A complete loop back to the source</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q9" value="D"><span>D. A large air gap acting as an insulator</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Think about what happens when the switch is open. Does the circuit still have a continuous path?</p>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q10. In a simple circuit with a battery, switch, and bulb, what happens when the switch is opened?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q10" value="A"><span>A. The circuit is completed and the bulb glows brighter.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q10" value="B"><span>B. The circuit is broken and the bulb goes off.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q10" value="C"><span>C. The voltage of the battery increases.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q10" value="D"><span>D. The current reverses direction but the bulb stays on.</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Opening the switch is like cutting the wire. Ask: is there still a closed loop for current to flow?</p>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold my-6">Analytical / Data / Math-based MCQs (Q11–Q25)</h3>
+                    <p class="text-lg italic text-center bg-blue-100 p-3 rounded-md mb-6">Recall: Q = I × t, where Q is charge (C), I is current (A), t is time (s).</p>
+
+                    <!-- Q11 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q11. A current of 2.0 A flows in a wire for 5.0 s. How much charge passes a point in the wire?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q11" value="A"><span>A. 0.4 C</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q11" value="B"><span>B. 2.5 C</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q11" value="C"><span>C. 7.0 C</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q11" value="D"><span>D. 10.0 C</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Use Q = I × t. Both I and t are already in amperes and seconds.</p>
+                    </div>
+
+                    <!-- Q12 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q12. A total charge of 12 C passes a point in a wire in 3.0 s. What is the current?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q12" value="A"><span>A. 0.25 A</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q12" value="B"><span>B. 4.0 A</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q12" value="C"><span>C. 9.0 A</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q12" value="D"><span>D. 36 A</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Rearrange the same formula to I = Q / t.</p>
+                    </div>
+
+                    <!-- Q13 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q13. Your slide notes say that 1 C ≈ 6.25 × 10¹⁸ electrons. If 0.32 C of charge passes through a wire, how many electrons is that (approximately)?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q13" value="A"><span>A. 2.0 × 10¹⁷</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q13" value="B"><span>B. 2.0 × 10¹⁸</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q13" value="C"><span>C. 2.0 × 10¹⁹</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q13" value="D"><span>D. 2.0 × 10²⁰</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Multiply the number of coulombs (0.32) by the number of electrons in 1 C. Estimate powers of ten carefully.</p>
+                    </div>
+
+                    <!-- Q14 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q14. A table of typical currents is shown: [...] Which device in normal everyday use draws the largest current?</p>
+                        <pre class="bg-gray-200 p-2 rounded text-md my-2">Device	        Typical Current (A)
+Small toy / LED	0.3 A
+Television / fan	1.5 A
+Water heater / aircon	12 A
+Lightning strike	20 000 A</pre>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q14" value="A"><span>A. Small toy / LED</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q14" value="B"><span>B. Television / ceiling fan</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q14" value="C"><span>C. Water heater / air conditioner</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q14" value="D"><span>D. They all draw the same current</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Focus only on “normal everyday household devices” and compare their numerical values in amperes.</p>
+                    </div>
+
+                    <!-- Q15 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q15. A small toy car draws 0.20 A from its batteries. How much charge flows through the motor in 30 s?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q15" value="A"><span>A. 0.006 C</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q15" value="B"><span>B. 1.5 C</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q15" value="C"><span>C. 6.0 C</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q15" value="D"><span>D. 60 C</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Use Q = I × t. Make sure you multiply by seconds, not minutes.</p>
+                    </div>
+
+                    <!-- Q16 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q16. In a lab, students measure the total charge passing through a wire over time: [...] What is the electric current in the wire?</p>
+                        <pre class="bg-gray-200 p-2 rounded text-md my-2">Time (s)	Total Charge (C)
+0	        0
+2	        6
+4	        12
+6	        18</pre>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q16" value="A"><span>A. 1 A</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q16" value="B"><span>B. 2 A</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q16" value="C"><span>C. 3 A</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q16" value="D"><span>D. 6 A</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Pick any interval (for example, 0–2 s) and calculate I = ΔQ / Δt.</p>
+                    </div>
+
+                    <!-- Q17 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q17. In another experiment, 15 C of charge pass a point in 5 s. Compared with the current in Q16, the current in this second experiment is:</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q17" value="A"><span>A. Smaller</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q17" value="B"><span>B. Equal</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q17" value="C"><span>C. Larger</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q17" value="D"><span>D. Zero</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: First find the current using I = Q / t, then compare it with the value you found in Q16.</p>
+                    </div>
+
+                    <!-- Q18 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q18. A lightning bolt carries a current of 20 000 A for 0.020 s. How much charge is transferred in that bolt?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q18" value="A"><span>A. 40 C</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q18" value="B"><span>B. 200 C</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q18" value="C"><span>C. 400 C</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q18" value="D"><span>D. 4 000 C</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Use the same formula Q = I × t. Be careful with the decimal in 0.020 s.</p>
+                    </div>
+
+                    <!-- Q19 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q19. A desk lamp draws 0.50 A of current and is left on for 10 minutes. How much charge passes through the lamp in that time?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q19" value="A"><span>A. 30 C</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q19" value="B"><span>B. 60 C</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q19" value="C"><span>C. 300 C</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q19" value="D"><span>D. 600 C</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Convert 10 minutes to seconds first, then use Q = I × t.</p>
+                    </div>
+
+                    <!-- Q20 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q20. Three circuits allow the following charge to pass in the given times: [...] Which circuit has the largest current?</p>
+                        <pre class="bg-gray-200 p-2 rounded text-md my-2">Circuit A: 10 C in 4 s
+Circuit B: 8 C in 2 s
+Circuit C: 6 C in 1 s</pre>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q20" value="A"><span>A. Circuit A</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q20" value="B"><span>B. Circuit B</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q20" value="C"><span>C. Circuit C</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q20" value="D"><span>D. All three are equal</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: For each circuit, compute I = Q / t. Compare the three numerical answers.</p>
+                    </div>
+
+                    <!-- Q21 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q21. Using the table from Q14, about how many times bigger is the current in a lightning strike than in a television (assume TV ≈ 2 A)?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q21" value="A"><span>A. About 10 times</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q21" value="B"><span>B. About 100 times</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q21" value="C"><span>C. About 1 000 times</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q21" value="D"><span>D. About 10 000 times</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Divide the lightning current (20 000 A) by 2 A. Then match the answer with the closest power of ten.</p>
+                    </div>
+
+                    <!-- Q22 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q22. A wire carries 0.80 C of charge in 4.0 s. What is the current?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q22" value="A"><span>A. 0.20 A</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q22" value="B"><span>B. 0.80 A</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q22" value="C"><span>C. 3.2 A</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q22" value="D"><span>D. 4.0 A</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Again, rearrange Q = I × t to I = Q / t. Plug in 0.80 C and 4.0 s.</p>
+                    </div>
+
+                    <!-- Q23 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q23. A battery supplies a steady current of 1.0 A for 60 s. How much charge passes, and about how many electrons is that?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q23" value="A"><span>A. 60 C and 3.75 × 10¹⁹ electrons</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q23" value="B"><span>B. 60 C and 3.75 × 10²⁰ electrons</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q23" value="C"><span>C. 1 C and 6.25 × 10¹⁸ electrons</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q23" value="D"><span>D. 1 C and 3.75 × 10²⁰ electrons</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Step 1: find Q using Q = I × t. Step 2: multiply Q by 6.25 × 10¹⁸ electrons per coulomb.</p>
+                    </div>
+
+                    <!-- Q24 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q24. Two wires (A and B) are connected to the same battery. Wire A carries 0.40 A, wire B carries 0.80 A. Which statement is correct?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q24" value="A"><span>A. The same amount of charge passes each wire every second.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q24" value="B"><span>B. Twice as much charge passes wire A every second.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q24" value="C"><span>C. Twice as much charge passes wire B every second.</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q24" value="D"><span>D. Four times as much charge passes wire B every second.</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Current is “coulombs per second”. Compare 0.40 and 0.80: how many times larger is 0.80?</p>
+                    </div>
+
+                    <!-- Q25 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q25. Two identical bulbs are connected to the same current. Bulb X is ON for 10 s. Bulb Y is ON for 30 s. Assuming the current is the same, how does the total charge that passes through Bulb Y compare to Bulb X?</p>
+                        <div class="space-y-2 text-lg">
+                            <label class="block cursor-pointer"><input type="radio" name="q25" value="A"><span>A. Half as much</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q25" value="B"><span>B. The same</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q25" value="C"><span>C. Twice as much</span></label>
+                            <label class="block cursor-pointer"><input type="radio" name="q25" value="D"><span>D. Three times as much</span></label>
+                        </div>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: With the same current, total charge depends only on time. Compare 30 s with 10 s.</p>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- SET 2: OPEN-ENDED -->
+            <section id="set2" class="question-set" style="display: none;">
+                <h2 class="text-2xl font-bold mb-6 border-b-2 border-blue-200 pb-2">Set 2: Open-Ended Questions</h2>
+                <form id="openEndedForm">
+
+                    <!-- Q1 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q1. In your own words, what is electric current? State its unit in the SI system.</p>
+                        <textarea name="q2_1" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answer here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Think of current as “how fast charge flows past a point”. Which SI unit is equal to 1 coulomb per second?</p>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q2. State the “golden rule” of electric charge interactions. Give one example to illustrate it.</p>
+                        <textarea name="q2_2" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answer here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Remember what happens when two charged balloons are brought together, and what happens when you bring a charged balloon near neutral hair or a wall.</p>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q3. Explain why a balloon rubbed on your hair can stick to your head afterward. Mention what happens to the charges.</p>
+                        <textarea name="q2_3" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answer here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Focus on electron transfer: which object gains extra electrons and which loses them?</p>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q4. What is a conductor and what is an insulator? Give one example of each from objects around the classroom.</p>
+                        <textarea name="q2_4" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answer here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Ask: in which materials can electrons move easily, and in which are they “locked in place”?</p>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q5. Why are most everyday objects electrically neutral (not strongly positive or negative)?</p>
+                        <textarea name="q2_5" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answer here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Think about the number of positive protons and negative electrons in a typical object.</p>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q6. Explain the difference between electron flow and conventional current direction in a metal wire connected to a battery.</p>
+                        <textarea name="q2_6" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answer here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: One is the actual motion of electrons (negative charges), the other is an agreed-upon direction for positive charge flow in circuit diagrams.</p>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q7. A current of 0.40 A flows in a wire for 25 s. Calculate how much charge passes a point in the wire. Show your working.</p>
+                        <textarea name="q2_7" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answer and working here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Use the definition Q = I × t. Multiply amperes by seconds to get coulombs.</p>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q8. A total charge of 15 C passes a point in 3.0 s. (a) Calculate the current. (b) Write one short sentence explaining what that current means physically.</p>
+                        <textarea name="q2_8" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answer and working here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Part (a): rearrange to I = Q / t. Part (b): interpret your number as “___ coulombs per second”.</p>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q9. Your notes say 1 C ≈ 6.25 × 10¹⁸ electrons. Estimate how many electrons correspond to 0.20 C of charge. Show your calculation.</p>
+                        <textarea name="q2_9" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answer and calculation here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Multiply 0.20 by 6.25 × 10¹⁸. Pay attention to the power of 10 when you write the final answer.</p>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q10. A lightning strike carries a current of 20 000 A for 0.050 s. (a) Calculate the total charge transferred by the lightning. (b) Compare this to a 2.0 A device running for 1 s (which transfers 2 C). Which transfers more charge?</p>
+                        <textarea name="q2_10" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answer and calculation here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Step 1: Use Q = I × t for the lightning. Step 2: Compare your Q with 2 C and state which is bigger and by about how many times.</p>
+                    </div>
+                    
+                    <!-- Q11 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q11. Use the data table below: [...] (a) Which device uses the most current? (b) Which two devices are closest in current value? (c) Explain in 1–2 sentences what “larger current” means in terms of charge per second.</p>
+                        <pre class="bg-gray-200 p-2 rounded text-md my-2">Device	        Current (A)
+LED night light	0.10 A
+Desk fan	1.2 A
+Electric kettle	10 A</pre>
+                        <textarea name="q2_11" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answers for (a), (b), and (c) here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: For (a) and (b), just compare the numbers in the table. For (c), link current to how many coulombs per second flow.</p>
+                    </div>
+
+                    <!-- Q12 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q12. A circuit carries a steady current of 2.0 A for 120 s. (a) How much charge passes through the circuit in that time? (b) A second circuit carries 0.50 A for the same time. How much charge passes there? (c) Compare the two answers briefly.</p>
+                        <textarea name="q2_12" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answers for (a), (b), and (c) here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Use Q = I × t for each circuit. Then compare the two Q values (are they equal, double, triple, etc.?).</p>
+                    </div>
+                    
+                    <!-- Q13 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q13. Compare Circuit A and Circuit B: [...] (a) Calculate the current in each circuit. (b) Which circuit has the larger current?</p>
+                        <pre class="bg-gray-200 p-2 rounded text-md my-2">Circuit A: 10 C passes in 5 s.
+Circuit B: 6 C passes in 2 s.</pre>
+                        <textarea name="q2_13" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answers for (a) and (b) here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Find I_A = 10 / 5 and I_B = 6 / 2. Then compare in amperes.</p>
+                    </div>
+
+                    <!-- Q14 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q14. In a wire, 90 C of charge passes a point in 60 s. (a) Calculate the current. (b) Using 1 C ≈ 6.25 × 10¹⁸ electrons, estimate how many electrons pass the point in 60 s.</p>
+                        <textarea name="q2_14" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your answers for (a) and (b) here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Part (a): I = Q / t. Part (b): Multiply the total coulombs by 6.25 × 10¹⁸ electrons per coulomb.</p>
+                    </div>
+
+                    <!-- Q15 -->
+                    <div class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <p class="text-lg font-bold mb-3">Q15. Use the water–height analogy for voltage: Explain, in 2–3 sentences, why a 9 V battery can push more current through the same circuit than a 1.5 V battery, assuming the rest of the circuit is unchanged.</p>
+                        <textarea name="q2_15" class="w-full h-28 p-3 text-lg border border-gray-300 rounded-md" placeholder="Write your explanation here..."></textarea>
+                        <p class="text-md text-gray-600 italic mt-3">Hint: Think of voltage as “height difference” for water. A higher “waterfall” makes more water flow; a higher voltage makes more charge flow through the same resistance.</p>
+                    </div>
+                    
+                </form>
+            </section>
+
+            <!-- Download Section -->
+            <section id="downloadSection" class="mt-10 p-6 bg-gradient-to-r from-blue-600 to-teal-500 rounded-lg text-white shadow-lg">
+                <h2 class="text-2xl font-bold mb-4">Exam Complete</h2>
+                <p class="text-lg mb-6">Once you have completed both sets of questions, click the button below to download your answer sheet. You can then send this file to your teacher for grading.</p>
+                <button id="downloadButton" class="w-full sm:w-auto bg-white text-blue-600 font-bold text-lg py-3 px-8 rounded-lg shadow-md hover:bg-gray-100 transform hover:scale-105 transition duration-300 ease-in-out">
+                    Download Answer Sheet (.doc)
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Get elements for tab switching
+        const btnSet1 = document.getElementById('btn-set1');
+        const btnSet2 = document.getElementById('btn-set2');
+        const set1 = document.getElementById('set1');
+        const set2 = document.getElementById('set2');
+        const downloadButton = document.getElementById('downloadButton');
+
+        // Function to switch tabs
+        function showSet1() {
+            set1.style.display = 'block';
+            set2.style.display = 'none';
+            btnSet1.classList.add('active');
+            btnSet2.classList.remove('active');
+        }
+
+        function showSet2() {
+            set1.style.display = 'none';
+            set2.style.display = 'block';
+            btnSet1.classList.remove('active');
+            btnSet2.classList.add('active');
+        }
+
+        // Add click listeners for tabs
+        btnSet1.addEventListener('click', showSet1);
+        btnSet2.addEventListener('click', showSet2);
+
+        // Function to download the answer sheet
+        downloadButton.addEventListener('click', () => {
+            // Get student info
+            const studentName = document.getElementById('studentName').value || 'N/A';
+            const studentNumber = document.getElementById('studentNumber').value || 'N/A';
+
+            // Get form data
+            const mcqForm = document.getElementById('mcqForm');
+            const openEndedForm = document.getElementById('openEndedForm');
+            
+            const mcqData = new FormData(mcqForm);
+            const openData = new FormData(openEndedForm);
+
+            // Start building the HTML content for the .doc file
+            let htmlContent = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                xmlns:w="urn:schemas-microsoft-com:office:word"
+                xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8">
+                    <title>G9 Science Exam Answers</title>
+                    <style>
+                        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; }
+                        h1 { font-size: 16pt; color: #333; }
+                        h2 { font-size: 14pt; color: #555; }
+                        p { margin-bottom: 10px; }
+                        b { color: #000; }
+                        .answer { 
+                            padding-left: 20px; 
+                            font-style: italic; 
+                            color: #111;
+                            border: 1px solid #eee;
+                            padding: 8px;
+                            margin-top: 5px;
+                            white-space: pre-wrap; /* This preserves line breaks from textarea */
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>G9 Science Exam - Answer Sheet</h1>
+                    <p style="font-size: 14pt;"><b>Student Name:</b> ${studentName.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+                    <p style="font-size: 14pt;"><b>Student Number:</b> ${studentNumber.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+                    <hr style="margin-top: 15px; margin-bottom: 15px;">
+                    
+                    <h2>Set 1: Multiple Choice Questions</h2>
+            `;
+
+            // Add MCQ answers
+            for (let i = 1; i <= 25; i++) {
+                const answer = mcqData.get(`q${i}`) || 'No Answer Selected';
+                htmlContent += `<p><b>Q${i}:</b> ${answer}</p>`;
+            }
+
+            htmlContent += `<h2>Set 2: Open-Ended Questions</h2>`;
+
+            // Add Open-Ended answers
+            for (let i = 1; i <= 15; i++) {
+                // Replace newlines with <br> for HTML display,
+                // and escape HTML characters to prevent injection
+                let answer = openData.get(`q2_${i}`) || 'No Answer Written';
+                let escapedAnswer = answer
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/\n/g, "<br>");
+                    
+                htmlContent += `<p><b>Q${i}:</b></p>`;
+                htmlContent += `<div class="answer">${escapedAnswer}</div>`;
+            }
+
+            htmlContent += `</body></html>`;
+
+            // Create and trigger the download link
+            const source = 'data:application/msword;charset=utf-8,' + encodeURIComponent(htmlContent);
+            const fileDownload = document.createElement('a');
+            fileDownload.href = source;
+            fileDownload.download = 'G9_Science_Answers.doc';
+            document.body.appendChild(fileDownload); // Required for Firefox
+            fileDownload.click();
+            document.body.removeChild(fileDownload);
+        });
+    </script>
+
+</body>
+</html>
